@@ -4,9 +4,17 @@
 
 [**Abrir la demo pública**](https://gabohaddad.github.io/artea-cotizador-demo/)
 
-El Cotizador ARTEA ayuda a preparar propuestas para proyectos de acabados decorativos. Puedes cotizar productos por presentación, calcular un trabajo llave en mano por superficie o fijar un precio global para un diseño. Después puedes descargar la propuesta en PDF, consultar su historial y probar el seguimiento de cobros.
+ARTEA es un cotizador financiero para ventas de pinturas y materiales, trabajos llave en mano y proyectos a precio global. **Te guía para fijar el precio de venta que necesitas para alcanzar tu margen de utilidad objetivo**, a partir de los costos estimados. Puedes comparar mano de obra por m² o por día y evaluar el efecto de comisiones o acuerdos comerciales antes de presentar la propuesta. Luego puedes generar el PDF y dar seguimiento a las ventas, los abonos y los saldos por cobrar.
 
 La demo abre sin cuenta. El catálogo conserva **542 presentaciones de Spiver y Novacolor** con sus nombres y rendimientos disponibles. Los precios y costos son ficticios. Usa nombres de prueba. Los borradores, las propuestas y los abonos quedan en el navegador donde los registraste. La descarga de PDF está disponible y el envío directo por correo y WhatsApp está desactivado.
+
+## Cómo fijar un precio con margen objetivo
+
+1. En **Avanzado**, estima materiales, mano de obra y costos comunes. Compara las modalidades de mano de obra con el mismo alcance.
+2. Usa el margen de utilidad que quieres lograr como referencia para fijar el precio antes de impuestos. Revisa el efecto de comisiones y descuentos sobre el resultado.
+3. Compara el precio y la rentabilidad estimada en el análisis de la cotización antes de generar el PDF.
+
+**Ejemplo de referencia.** Si el costo estimado es de USD 750 y quieres un margen del 25 % sobre la venta, el precio antes de impuestos es USD 1,000, suponiendo que no hay comisiones ni descuentos. La utilidad estimada es USD 250, equivalente al 25 % del precio. Si cambian los costos o las condiciones comerciales, vuelve a revisar el margen.
 
 ## Qué encontrarás en el cotizador
 
