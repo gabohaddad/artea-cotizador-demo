@@ -1,5 +1,7 @@
 # Cotizador ARTEA · Guía de uso
 
+[Read this guide in English](README.en.md)
+
 [**Abrir la demo pública**](https://gabohaddad.github.io/artea-cotizador-demo/)
 
 El Cotizador ARTEA ayuda a preparar propuestas para proyectos de acabados decorativos. Puedes cotizar productos por presentación, calcular un trabajo llave en mano por superficie o fijar un precio global para un diseño. Después puedes descargar la propuesta en PDF, consultar su historial y probar el seguimiento de cobros.
