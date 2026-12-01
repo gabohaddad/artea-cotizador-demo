@@ -127,3 +127,13 @@ guideStyles.textContent = `
 `;
 document.head.append(guideStyles);
 notice.append(guideButton);
+
+function mountDemoGuide() {
+  if (!guideStyles.isConnected) document.head.append(guideStyles);
+  if (!notice.isConnected) document.body.prepend(notice);
+  if (!guideDialog.isConnected) document.body.append(guideDialog);
+}
+
+// The quote workspace can replace the pre-rendered document during hydration.
+new MutationObserver(mountDemoGuide).observe(document.documentElement, { childList: true, subtree: true });
+mountDemoGuide();
