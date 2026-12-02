@@ -9,7 +9,7 @@
 <label>Unidades vendibles<input id="units" type="number" min="1" max="100000" step="1" value="24" required></label>
 <label>Envase por unidad · USD<input id="package" aria-label="Envase por unidad en USD" type="number" min="0" max="10000" step="0.01" value="0.35" required></label>
 <label>Costo fijo por lote · USD<input id="fixed" type="number" min="0" max="100000" step="0.01" value="6" required></label>
-</div><p class="note" id="base"></p><button type="button" id="reset">Reiniciar ejemplo</button><p id="error" role="status" hidden>Completa los campos con valores dentro del rango indicado.</p></form></section>
+</div><p class="note" id="base"></p><button type="button" id="reset-example">Reiniciar ejemplo</button><p id="error" role="status" hidden>Completa los campos con valores dentro del rango indicado.</p></form></section>
 <section><h2>Resumen de costos</h2><div class="totals" aria-live="polite"><div>Ingredientes<strong id="ingredients"></strong></div><div>Envases<strong id="packaging"></strong></div><div>Total del lote<strong id="total"></strong></div><div>Por unidad vendible<strong id="unit-cost"></strong></div></div></section>
 <section><h2>Ingredientes del lote</h2><div class="scroll" tabindex="0" aria-label="Tabla de ingredientes"><table><thead><tr><th scope="col">Ingrediente</th><th scope="col">Receta base · g</th><th scope="col">Lote nuevo · g</th><th scope="col">Precio · USD/kg</th><th scope="col">Costo · USD</th></tr></thead><tbody id="ingredients-table"></tbody></table></div><p class="note">El costo del lote incluye ingredientes, envases y el costo fijo indicado. Las cantidades se escalan en proporción al rendimiento de la receta base.</p></section></main>
 <script>
@@ -63,6 +63,6 @@ byId('recipe').addEventListener('change',loadRecipe);
 byId('plan').addEventListener('submit',event=>event.preventDefault());
 for(const id of ['units','package','fixed'])byId(id).addEventListener('input',calculate);
 table.addEventListener('input',calculate);
-byId('reset').addEventListener('click',()=>{byId('plan').reset();loadRecipe()});
+byId('reset-example').addEventListener('click',()=>{byId('plan').reset();loadRecipe()});
 loadRecipe();
 </script></body></html>
