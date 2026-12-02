@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Demo de Mondo Verde. Escala recetas y estima costos de producción con datos ficticios."><title>Mondo Verde · Taller de recetas y costos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#1d3327;font:16px/1.55 system-ui,sans-serif}header{background:#193a2c;color:#fff8e6;padding:44px max(24px,calc((100% - 1050px)/2))}h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2.8rem,7vw,5rem);margin:.1em 0}.subtitle{font-size:1.18rem;margin:.5em 0}.tag{letter-spacing:.10em;text-transform:uppercase;font-weight:700;font-size:.85rem}main{max-width:1100px;margin:auto;padding:24px}section,details{background:white;border:1px solid #d8ded3;border-radius:16px;padding:20px;margin-bottom:16px}h2{margin:0 0 15px;font-size:1.65rem}.controls,.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}label{display:grid;gap:4px;font-weight:650}input,select,button{font:inherit;border:1px solid #a6b8a7;padding:8px 10px;border-radius:8px;background:white;color:inherit;width:100%;min-width:0}button{cursor:pointer;background:#244f3b;color:white;width:auto;padding:8px 16px}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc6b43;outline-offset:2px}.totals div{background:#e9f0e6;border-radius:10px;padding:14px}.totals strong{display:block;font-size:1.65rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:570px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e0e6dc}td input{max-width:125px}summary{cursor:pointer;font-weight:650}.note{color:#426251}#error{color:#981e13;font-weight:650}[hidden]{display:none!important}@media(max-width:600px){header{padding:27px 20px}main{padding:14px}section,details{padding:15px}}
+</style></head><body><header><div class="tag">Demo de portafolio</div><h1>Mondo Verde</h1><p class="subtitle">Recetas, costos y producción artesanal</p></header>
+<main><details><summary>Cómo probar la demo</summary><p>Elige una receta, fija la cantidad de unidades vendibles y ajusta los costos. La tabla recalcula los ingredientes y el resumen muestra el costo total y por unidad. Prueba 24 unidades, luego 48, y observa cómo se reparte el costo fijo.</p><p>Las recetas y los costos son ficticios. Los cambios duran hasta que recargas la página. Todos los costos están en USD.</p></details>
+<section><h2>Plan de producción</h2><form id="plan"><div class="controls">
+<label>Receta de ejemplo<select id="recipe"><option value="granola">Granola de cacao · bolsas</option><option value="galletas">Galletas de avena · unidades</option></select></label>
+<label>Unidades vendibles<input id="units" type="number" min="1" max="100000" step="1" value="24" required></label>
+<label>Envase por unidad · USD<input id="package" aria-label="Envase por unidad en USD" type="number" min="0" max="10000" step="0.01" value="0.35" required></label>
+<label>Costo fijo por lote · USD<input id="fixed" type="number" min="0" max="100000" step="0.01" value="6" required></label>
+</div><p class="note" id="base"></p><button type="button" id="reset">Reiniciar ejemplo</button><p id="error" role="status" hidden>Completa los campos con valores dentro del rango indicado.</p></form></section>
+<section><h2>Resumen de costos</h2><div class="totals" aria-live="polite"><div>Ingredientes<strong id="ingredients"></strong></div><div>Envases<strong id="packaging"></strong></div><div>Total del lote<strong id="total"></strong></div><div>Por unidad vendible<strong id="unit-cost"></strong></div></div></section>
+<section><h2>Ingredientes del lote</h2><div class="scroll" tabindex="0" aria-label="Tabla de ingredientes"><table><thead><tr><th scope="col">Ingrediente</th><th scope="col">Receta base · g</th><th scope="col">Lote nuevo · g</th><th scope="col">Precio · USD/kg</th><th scope="col">Costo · USD</th></tr></thead><tbody id="ingredients-table"></tbody></table></div><p class="note">El costo del lote incluye ingredientes, envases y el costo fijo indicado. Las cantidades se escalan en proporción al rendimiento de la receta base.</p></section></main>
+<script>
+const recipes={granola:{yield:12,items:[['Avena',780,3.2],['Cacao',65,12],['Semillas',190,9],['Miel',155,7.5]]},galletas:{yield:18,items:[['Avena',330,3.2],['Harina',180,2.5],['Aceite',95,6.5],['Azúcar',135,2.3]]}};
+const byId=id=>document.getElementById(id);
+const table=byId('ingredients-table');
+const money=new Intl.NumberFormat('es-PA',{style:'currency',currency:'USD'});
+const grams=new Intl.NumberFormat('es-PA',{maximumFractionDigits:1});
+function calculate(){
+ const controls=[...document.querySelectorAll('input[type="number"]')];
+ const valid=controls.every(input=>input.validity.valid&&Number.isFinite(input.valueAsNumber));
+ byId('error').hidden=valid;
+ if(!valid){
+  for(const entry of table.rows){entry.cells[2].textContent='—';entry.cells[4].textContent='—'}
+  for(const id of ['ingredients','packaging','total','unit-cost'])byId(id).textContent='—';
+  return;
+ }
+ const units=byId('units').valueAsNumber;
+ const recipe=recipes[byId('recipe').value];
+ let cost=0;
+ recipe.items.forEach((item,index)=>{
+  const weight=item[1]*units/recipe.yield;
+  const row=table.rows[index];
+  const lineCost=weight/1000*row.cells[3].firstChild.valueAsNumber;
+  cost+=lineCost;
+  row.cells[2].textContent=grams.format(weight);
+  row.cells[4].textContent=money.format(lineCost);
+ });
+ const packaging=units*byId('package').valueAsNumber;
+ const total=cost+packaging+byId('fixed').valueAsNumber;
+ for(const [id,value] of Object.entries({ingredients:cost,packaging,total,'unit-cost':total/units}))byId(id).textContent=money.format(value);
+}
+function loadRecipe(){
+ const recipe=recipes[byId('recipe').value];
+ byId('base').textContent='Rendimiento base: '+recipe.yield+' unidades.';
+ table.replaceChildren();
+ for(const [name,weight,price] of recipe.items){
+  const row=table.insertRow();
+  row.insertCell().textContent=name;
+  row.insertCell().textContent=grams.format(weight);
+  row.insertCell();
+  const input=document.createElement('input');
+  Object.assign(input,{type:'number',min:'0',max:'10000',step:'0.01',value:String(price),required:true});
+  input.setAttribute('aria-label','Precio por kilogramo de '+name);
+  row.insertCell().append(input);
+  row.insertCell();
+ }
+ calculate();
+}
+byId('recipe').addEventListener('change',loadRecipe);
+byId('plan').addEventListener('submit',event=>event.preventDefault());
+for(const id of ['units','package','fixed'])byId(id).addEventListener('input',calculate);
+table.addEventListener('input',calculate);
+byId('reset').addEventListener('click',()=>{byId('plan').reset();loadRecipe()});
+loadRecipe();
+</script></body></html>
